@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" role="img" aria-label="Diagrama do ARA 428: conectores ou demo, ingestão autenticada, persistência local e painel via SSE">
+  <rect width="920" height="320" fill="#07090e"/>
+  <text x="460" y="38" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#eef2f7">ARA 428 — como os sinais chegam ao painel</text>
+  <g font-family="sans-serif" font-size="14" fill="#eef2f7" text-anchor="middle">
+    <rect x="30" y="80" width="190" height="70" rx="10" fill="#121826" stroke="#7aa2f7"/>
+    <text x="125" y="108">Conector oficial</text>
+    <text x="125" y="129" font-size="12" fill="#a7b3c7">Instagram · TikTok · X</text>
+
+    <rect x="30" y="180" width="190" height="70" rx="10" fill="#121826" stroke="#a7b3c7"/>
+    <text x="125" y="208">Modo demonstração</text>
+    <text x="125" y="229" font-size="12" fill="#a7b3c7">eventos marcados demo</text>
+
+    <rect x="290" y="120" width="200" height="90" rx="10" fill="#121826" stroke="#7aa2f7"/>
+    <text x="390" y="150">Ingestão autenticada</text>
+    <text x="390" y="172" font-size="12" fill="#a7b3c7">POST /api/events/:rede</text>
+    <text x="390" y="190" font-size="12" fill="#a7b3c7">Bearer ARA428_INGEST_TOKEN</text>
+
+    <rect x="550" y="120" width="170" height="90" rx="10" fill="#121826" stroke="#7aa2f7"/>
+    <text x="635" y="155">Persistência local</text>
+    <text x="635" y="177" font-size="12" fill="#a7b3c7">data/events.json</text>
+    <text x="635" y="195" font-size="12" fill="#a7b3c7">últimos 500 eventos</text>
+
+    <rect x="770" y="120" width="130" height="90" rx="10" fill="#121826" stroke="#7aa2f7"/>
+    <text x="835" y="155">Painel</text>
+    <text x="835" y="177" font-size="12" fill="#a7b3c7">tempo real</text>
+    <text x="835" y="195" font-size="12" fill="#a7b3c7">via SSE</text>
+  </g>
+  <g stroke="#7aa2f7" stroke-width="2" fill="#7aa2f7">
+    <line x1="220" y1="115" x2="284" y2="145"/><polygon points="278,136 292,148 276,150"/>
+    <line x1="220" y1="215" x2="284" y2="185"/><polygon points="276,180 292,182 278,194"/>
+    <line x1="490" y1="165" x2="544" y2="165"/><polygon points="544,159 556,165 544,171"/>
+    <line x1="720" y1="165" x2="764" y2="165"/><polygon points="764,159 776,165 764,171"/>
+  </g>
+  <text x="460" y="292" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#a7b3c7">Sem scraping e sem senhas das redes · evento real só quando um conector autorizado o envia</text>
+</svg>
