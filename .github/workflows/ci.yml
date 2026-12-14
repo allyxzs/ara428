@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sintaxe JavaScript
+        run: |
+          node --check server.js
+          node --check public/app.js
+          node --check tests/server.test.js
+      - name: Testes
+        run: npm test
+      - name: Smoke — servidor sobe e responde GET 200 na porta 4280
+        run: |
+          npm start &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4280/api/health; then break; fi
+            sleep 1
+          done
+          curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4280/ | grep -q '^200$'
