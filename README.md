@@ -78,6 +78,8 @@ O ARA 428 não contorna controles das plataformas, não faz scraping e não auto
 ```text
 ara-428/
 ├── server.js                 # API local, eventos SSE e ingestão autenticada
+├── assets/grafico.svg        # Diagrama do fluxo de eventos
+├── tests/server.test.js      # Testes (node:test, sem dependências)
 ├── data/events.json          # Histórico local criado na primeira execução
 ├── public/
 │   ├── index.html            # Painel
@@ -87,8 +89,31 @@ ara-428/
 └── docs/                     # Prévia e GIF demonstrativo
 ```
 
+## Arquitetura
+
+![Diagrama do fluxo do ARA 428](assets/grafico.svg)
+
+## Testes
+
+```bash
+npm test
+```
+
+Os testes (`node:test`, sem dependências) sobem o servidor numa porta livre com um token de teste e verificam o painel, o `GET /api/health`, o evento de demonstração marcado, a recusa `401` sem token, a ingestão com Bearer válido, o `400` para tipo inválido e a listagem de eventos. O CI (GitHub Actions, ubuntu-24.04) roda `node --check`, os testes e um smoke do servidor na porta 4280.
+
+## Limitações
+
+- **Sem conectores reais embutidos:** nenhuma rede é consultada diretamente; eventos reais só chegam se uma integração oficial autorizada os enviar para a API de ingestão. Sem isso, o painel mostra apenas a demonstração, claramente marcada.
+- As APIs oficiais de Instagram, TikTok e X não oferecem um feed universal de novos seguidores e curtidas para qualquer conta — a disponibilidade depende das permissões concedidas ao app/conta.
+- O histórico local guarda só os 500 eventos mais recentes, sem banco de dados nem sincronização entre máquinas.
+- Não há HTTPS embutido: para receber eventos de fora da máquina, coloque o servidor atrás de um proxy com TLS.
+
 ## Privacidade
 
 Os eventos recebidos são salvos no próprio diretório do projeto e limitados aos 500 mais recentes. Evite expor a porta do servidor diretamente à internet. O token protege a ingestão, mas uma implantação externa deve também usar HTTPS, gestão segura de segredos e controles de acesso adequados.
+
+## Licença
+
+MIT — consulte [`LICENSE`](LICENSE).
 
 <div align="center"><sub>ARA 428 · Social Signals · v0.1.0</sub></div>
